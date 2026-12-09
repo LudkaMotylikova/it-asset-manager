@@ -1,0 +1,277 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="mb-8">
+    <p class="text-xs font-bold tracking-widest text-blue-600">
+        WORKSPACE / OVERVIEW
+    </p>
+
+    <h1 class="text-3xl font-bold text-slate-900 mb-2">
+        Asset Overview
+    </h1>
+
+    <p class="text-slate-500">
+        Monitor company equipment, assignments and asset value.
+    </p>
+</div>
+
+<!-- KPI cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <p class="text-xs font-bold text-blue-600 uppercase tracking-wider">
+            Inventory
+        </p>
+        <p class="text-sm text-slate-500">Total assets</p>
+        <div class="text-4xl font-bold text-slate-900">
+            {{ total_assets }}
+        </div>
+        <p class="text-xs text-slate-400 mt-4">
+            Registered equipment
+        </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <p class="text-xs font-bold text-violet-600 uppercase tracking-wider">
+            In use
+        </p>
+        <p class="text-sm text-slate-500">Assigned assets</p>
+        <div class="text-4xl font-bold text-violet-600">
+            {{ assigned_assets }}
+        </div>
+        <p class="text-xs text-slate-400 mt-4">
+            Currently assigned to employees
+        </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <p class="text-xs font-bold text-green-600 uppercase tracking-wider">
+            Available
+        </p>
+        <p class="text-sm text-slate-500">Available assets</p>
+        <div class="text-4xl font-bold text-green-600">
+            {{ available_assets }}
+        </div>
+        <p class="text-xs text-slate-400 mt-4">
+            Ready for assignment
+        </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <p class="text-xs font-bold text-amber-600 uppercase tracking-wider">
+            Investment
+        </p>
+        <p class="text-sm text-slate-500">Purchase value</p>
+        <div class="text-3xl font-bold text-slate-900">
+            €{{ total_value|floatformat:2 }}
+        </div>
+        <p class="text-xs text-slate-400 mt-4">
+            Original equipment cost
+        </p>
+    </div>
+
+</div>
+
+<!-- Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+    <!-- Asset utilization -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+
+        <h2 class="text-lg font-bold mt-0">Asset Utilization</h2>
+
+        <p class="text-sm text-slate-500">
+            Equipment assignment overview
+        </p>
+
+        <div class="flex justify-center my-8">
+
+            <div class="relative w-48 h-48 rounded-full flex items-center justify-center"
+                style="background: conic-gradient(
+                    #2563eb 0% {{ utilization }}%,
+                    {% if total_assets %}#10b981{% else %}#e2e8f0{% endif %}
+                    {{ utilization }}% 100%);">
+
+                <div class="bg-white w-36 h-36 rounded-full flex flex-col items-center justify-center">
+                    <span class="text-4xl font-bold text-slate-900">
+                        {{ utilization }}%
+                    </span>
+                    <span class="text-xs text-slate-500">
+                        Utilization
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flex justify-between items-center py-3 border-b border-slate-100">
+            <span class="flex items-center gap-2 text-sm">
+                <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                Assigned
+            </span>
+            <strong>{{ assigned_assets }}</strong>
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+            <span class="flex items-center gap-2 text-sm">
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                Available
+            </span>
+            <strong>{{ available_assets }}</strong>
+        </div>
+
+    </section>
+
+    <!-- Asset valuation -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+
+        <h2 class="text-lg font-bold mt-0">Asset Valuation</h2>
+
+        <p class="text-sm text-slate-500">
+            Purchase vs. estimated current value
+        </p>
+
+        <div class="mt-8">
+
+            <p class="text-sm text-slate-500">Purchase value</p>
+
+            <div class="text-2xl font-bold">
+                €{{ total_value|floatformat:2 }}
+            </div>
+
+            <div class="bg-slate-100 rounded-full h-3 mt-3 overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full"
+                     style="width: {% if total_value %}100{% else %}0{% endif %}%;">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-6">
+
+            <p class="text-sm text-slate-500">Current value</p>
+
+            <div class="text-2xl font-bold text-green-600">
+                €{{ current_value|floatformat:2 }}
+            </div>
+
+            <div class="bg-slate-100 rounded-full h-3 mt-3 overflow-hidden">
+                <div class="bg-green-500 h-full rounded-full"
+                    style="width: {{ value_percentage }}%;">
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                {{ value_percentage }}% of original value remaining
+            </p>
+
+        </div>
+
+        <div class="bg-red-50 rounded-lg p-4 mt-6">
+            <p class="text-sm text-red-600 m-0">
+                Estimated depreciation
+            </p>
+
+            <div class="text-2xl font-bold text-red-600 mt-2">
+                €{{ depreciation|floatformat:2 }}
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Asset inventory -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+
+    <div class="flex items-center justify-between p-6">
+
+        <div>
+            <h2 class="text-lg font-bold m-0">Asset Inventory</h2>
+
+            <p class="text-sm text-slate-500 mb-0">
+                Overview of registered equipment
+            </p>
+        </div>
+
+        <a href="{% url 'inventory:assets' %}"
+            class="text-blue-600 text-sm font-medium no-underline hover:text-blue-800">
+            View all assets &rarr;
+        </a>
+
+    </div>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full border-collapse text-left text-sm">
+
+            <thead class="bg-slate-50 text-slate-500">
+                <tr>
+                    <th class="p-4">Device</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Employee</th>
+                    <th class="p-4">Current value</th>
+                    <th class="p-4">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for asset in assets %}
+                <tr class="border-t border-slate-100 hover:bg-slate-50">
+
+                    <td class="p-4 font-medium">
+                        {{ asset.name }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ asset.get_category_display }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ asset.assigned_to|default:"-" }}
+                    </td>
+
+                    <td class="p-4 font-medium">
+                        €{{ asset.current_value|floatformat:2 }}
+                    </td>
+
+                    <td class="p-4">
+
+                        {% if asset.is_available %}
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                                Assigned
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-8 text-center text-slate-500">
+                        No assets registered.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<footer class="text-center text-xs text-slate-400 mt-8">
+    IT Asset Manager | Python · Django · HTMX · UnoCSS
+</footer>
+
+{% endblock %}

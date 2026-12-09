@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>
+</head>
+
+<body class="bg-slate-100 text-slate-800 font-sans m-0">
+
+    <nav hx-boost="true" class="bg-slate-900 text-white px-8 py-5 flex items-center gap-8">
+
+        <span class="text-xl font-bold mr-8">
+            IT Asset Manager
+        </span>
+
+        <a class="text-white no-underline hover:text-blue-400"
+            href="{% url 'inventory:dashboard' %}">Dashboard</a>
+
+        <a class="text-white no-underline hover:text-blue-400"
+            href="{% url 'inventory:employees' %}">Employees</a>
+
+        <a class="text-white no-underline hover:text-blue-400"
+            href="{% url 'inventory:assets' %}">Assets</a>
+
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8">
+
+        {% include "inventory/messages.html" %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>

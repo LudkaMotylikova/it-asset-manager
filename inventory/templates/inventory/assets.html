@@ -1,0 +1,28 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold">{{ title }}</h1>
+
+    <a href="{% url 'inventory:asset_create' %}"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg no-underline">
+        + Add Asset
+    </a>
+</div>
+
+<input type="search"
+    id="asset-search"
+    name="search"
+    placeholder="Search assets..."
+    class="w-80 p-3 border border-slate-300 rounded-lg mb-6 outline-none focus:border-blue-500"
+    hx-get="{% url 'inventory:assets' %}"
+    hx-trigger="input changed delay:300ms"
+    hx-target="#asset-table"
+    hx-swap="outerHTML">
+
+<div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    {% include "inventory/asset_table.html" %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold">{{ title }}</h1>
+
+    <a href="{% url 'inventory:employee_create' %}"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg no-underline">
+        + Add Employee
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full border-collapse text-left">
+        <thead class="bg-slate-200 text-slate-700">
+            <tr>
+                <th class="p-4">First name</th>
+                <th class="p-4">Last name</th>
+                <th class="p-4">Email</th>
+                <th class="p-4">Department</th>
+                <th class="p-4">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for employee in employees %}
+            <tr class="border-b border-slate-200 hover:bg-slate-50">
+                <td class="p-4">{{ employee.first_name }}</td>
+                <td class="p-4">{{ employee.last_name }}</td>
+                <td class="p-4">{{ employee.email }}</td>
+                <td class="p-4">{{ employee.department }}</td>
+
+                <td class="p-4">
+                    <a class="text-blue-600 no-underline mr-3"
+                        href="{% url 'inventory:employee_update' employee.pk %}">
+                        Edit
+                    </a>
+
+                    <a class="text-red-600 no-underline"
+                        href="{% url 'inventory:employee_delete' employee.pk %}">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow-sm p-8">
+
+    <h1 class="text-2xl font-bold mb-6">{{ title }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="[&_input]:w-full [&_input]:box-border [&_input]:p-3 [&_input]:border [&_input]:border-slate-300 [&_input]:rounded-lg [&_label]:block [&_label]:mb-2 [&_label]:font-medium">
+            {{ form.as_p }}
+        </div>
+
+        <div class="flex items-center gap-4 mt-6">
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg border-none cursor-pointer">
+                Save
+            </button>
+
+            <a href="{% url 'inventory:employees' %}"
+                class="text-slate-600 no-underline">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

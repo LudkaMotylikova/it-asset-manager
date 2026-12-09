@@ -1,0 +1,37 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow-sm p-8">
+
+    <h1 class="text-2xl font-bold">{{ title }}</h1>
+
+    <p class="text-slate-600 mb-6">
+        Assign {{ asset.name }} to an employee.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="[&_select]:w-full [&_select]:p-3 [&_select]:border [&_select]:border-slate-300 [&_select]:rounded-lg [&_label]:block [&_label]:mb-2 [&_label]:font-medium">
+            {{ form.as_p }}
+        </div>
+
+        <div class="flex items-center gap-4 mt-6">
+
+            <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg border-none cursor-pointer">
+                Assign
+            </button>
+
+            <a href="{% url 'inventory:assets' %}"
+                class="text-slate-600 no-underline">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
